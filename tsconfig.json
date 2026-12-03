@@ -1,11 +1,13 @@
 {
-  "extends": "@nodecfdi/tsconfig/tsconfig.package.json",
   "compilerOptions": {
+    "target": "ESNext",
     "rootDir": "./",
-    "outDir": "./build",
-    "lib": ["ESNext", "DOM"],
-    "types": ["vitest/globals", "@types/node"],
-    "resolveJsonModule": true
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
   },
-  "exclude": ["node_modules", "build", "coverage"]
+  "include": ["**/*.ts"]
 }

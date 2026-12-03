@@ -1,6 +1,6 @@
-import { type XmlNodeInterface } from '@nodecfdi/cfdi-core/types';
-import { type Content, type ContentTable, type TableCell, type TableCellProperties } from 'pdfmake/interfaces.js';
-import { type CatalogsData } from '../../src/types.js';
+import type { XmlNodeInterface } from '@nodecfdi/cfdi-core/types';
+import type { Content, ContentTable, TableCell, TableCellProperties } from 'pdfmake/interfaces.js';
+import type { CatalogsData } from '../../src/types.js';
 import { formatCurrency, toNumber } from '../../src/utils/currency.js';
 import useImplocal10Complement from '../complements/implocal10_complement.js';
 

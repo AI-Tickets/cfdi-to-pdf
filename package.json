@@ -1,12 +1,25 @@
 {
   "name": "@nodecfdi/cfdi-to-pdf",
-  "description": "Librería para crear un pdf basado en un XML CFDI o Retenciones",
-  "version": "3.0.0-3",
   "type": "module",
-  "module": "./build/index.js",
-  "types": "./build/index.d.ts",
-  "files": [
-    "build"
+  "version": "3.0.0-3",
+  "packageManager": "pnpm@12.21.0",
+  "description": "Librería para crear un pdf basado en un XML CFDI o Retenciones",
+  "author": "Fernando Isidro <luffynando@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/nodecfdi/cfdi-to-pdf",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nodecfdi/cfdi-to-pdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nodecfdi/cfdi-to-pdf/issues"
+  },
+  "keywords": [
+    "cfdi",
+    "retenciones",
+    "xml",
+    "pdf",
+    "sat"
   ],
   "exports": {
     ".": {
@@ -40,54 +53,28 @@
       }
     }
   },
+  "module": "./build/index.js",
+  "types": "./build/index.d.ts",
+  "files": [
+    "build"
+  ],
+  "engines": {
+    "node": "^22.22.2 || ^24 || ^26"
+  },
   "scripts": {
     "prepare": "is-in-ci || husky",
-    "typecheck": "tsc --noEmit",
+    "changelog": "auto-changelog -u -p",
+    "commitlint": "commitlint --edit",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "tool:code": "pnpm run lint:check && pnpm run format:check && pnpm run typecheck",
+    "tool:code": "pnpm run lint:check && pnpm run typecheck",
     "tool:build": "pnpm run tool:code && pnpm run test:run",
-    "clean": "del-cli build",
-    "gen:docs": "typedoc --options typedoc.json",
-    "changelog": "auto-changelog -p && git add CHANGELOG.md",
-    "prebuild": "pnpm run tool:code",
-    "build": "pnpm run clean && tsup-node",
-    "postbuild": "pnpm run gen:docs && git add docs/*",
-    "release": "np",
-    "version": "pnpm run build && pnpm run changelog"
-  },
-  "devDependencies": {
-    "@commitlint/cli": "^19.6.1",
-    "@commitlint/config-conventional": "^19.6.0",
-    "@nodecfdi/cfdi-core": "^0.6.2",
-    "@nodecfdi/eslint-config": "^2.4.3",
-    "@nodecfdi/prettier-config": "^1.4.0",
-    "@nodecfdi/tsconfig": "^1.7.3",
-    "@types/node": "^22.12.0",
-    "@types/pdfmake": "^0.2.11",
-    "@vitest/coverage-istanbul": "^3.0.4",
-    "auto-changelog": "^2.5.0",
-    "del-cli": "^6.0.0",
-    "eslint": "^9.19.0",
-    "husky": "^9.1.7",
-    "is-in-ci": "^1.0.0",
-    "np": "^10.2.0",
-    "pdfmake": "^0.2.17",
-    "prettier": "^3.4.2",
-    "tsup": "^8.3.6",
-    "typedoc": "^0.27.6",
-    "typedoc-github-theme": "^0.2.1",
-    "typescript": "^5.7.3",
-    "vitest": "^3.0.4"
-  },
-  "dependencies": {
-    "@nodecfdi/cfdi-expresiones": "^3.0.4",
-    "@nodecfdi/sat-micro-catalogs": "^1.0.2"
+    "build": "tsdown",
+    "release": "release-it"
   },
   "peerDependencies": {
     "@nodecfdi/cfdi-core": ">=0.6.2",
@@ -99,63 +86,78 @@
       "optional": true
     }
   },
-  "author": "Fernando Isidro <luffynando@gmail.com>",
-  "license": "MIT",
-  "homepage": "https://github.com/nodecfdi/cfdi-to-pdf",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nodecfdi/cfdi-to-pdf.git"
+  "dependencies": {
+    "@nodecfdi/cfdi-expresiones": "^3.0.4",
+    "@nodecfdi/sat-micro-catalogs": "^1.0.2"
   },
-  "bugs": {
-    "url": "https://github.com/nodecfdi/cfdi-to-pdf/issues"
-  },
-  "keywords": [
-    "cfdi",
-    "retenciones",
-    "xml",
-    "pdf",
-    "sat"
-  ],
-  "engines": {
-    "node": "^18 || ^20 || ^22"
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eienjs/eslint-config": "^2.3.2",
+    "@nodecfdi/cfdi-core": "^0.6.2",
+    "@types/node": "^26.6.6",
+    "@types/pdfmake": "0.2.11",
+    "@vitest/coverage-istanbul": "^5.1.1",
+    "auto-changelog": "^2.7.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-erasable-syntax-only": "^0.7.2",
+    "husky": "^9.1.7",
+    "is-in-ci": "^2.0.0",
+    "pdfmake": "^0.2.23",
+    "release-it": "^21.1.2",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1"
   },
   "browserslist": [
     "defaults",
     "not IE 11"
   ],
-  "packageManager": "pnpm@9.15.4",
   "commitlint": {
     "extends": [
       "@commitlint/config-conventional"
     ]
   },
-  "prettier": "@nodecfdi/prettier-config/pkg",
   "publishConfig": {
     "access": "public",
     "tag": "latest"
   },
   "auto-changelog": {
     "template": "keepachangelog",
-    "hideCredit": true
+    "hideCredit": true,
+    "commitLimit": false
   },
-  "np": {
-    "message": "chore(release): :tada: %s",
-    "tag": "latest",
-    "branch": "main",
-    "testScript": "test:run"
-  },
-  "tsup": {
-    "entry": [
-      "./index.ts",
-      "./src/types.ts",
-      "./src/builders/node/index.ts",
-      "./src/builders/browser/index.ts",
-      "./templates/index.ts"
-    ],
-    "outDir": "./build",
-    "clean": false,
-    "format": "esm",
-    "dts": true,
-    "target": "esnext"
+  "release-it": {
+    "git": {
+      "commit": true,
+      "tag": true,
+      "push": true,
+      "requireCleanWorkingDir": true,
+      "commitMessage": "chore(release): :tada: v${version}",
+      "tagAnnotation": "chore(release): :tada: v${version}"
+    },
+    "github": {
+      "release": true,
+      "web": true,
+      "releaseName": "Release v${version}"
+    },
+    "npm": {
+      "publish": true,
+      "publishPackageManager": "pnpm",
+      "publishArgs": [
+        "--no-git-checks"
+      ]
+    },
+    "hooks": {
+      "before:init": [
+        "pnpm run lint:check",
+        "pnpm run typecheck",
+        "pnpm test:run"
+      ],
+      "after:bump": [
+        "pnpm run build",
+        "pnpm run changelog"
+      ]
+    }
   }
 }

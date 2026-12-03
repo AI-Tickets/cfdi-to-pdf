@@ -1,6 +1,11 @@
-// @ts-check
-import nodecfdiConfig from '@nodecfdi/eslint-config';
+import eienjs from '@eienjs/eslint-config';
 
-const { defineConfig } = nodecfdiConfig(import.meta.dirname, { vitest: true, sonarjs: true });
-
-export default defineConfig();
+export default eienjs({
+  markdown: true,
+  typescript: {
+    tsconfigPath: 'tsconfig.json',
+    erasableSyntaxOnly: {
+      parameterProperties: false,
+    },
+  },
+});
