@@ -159,7 +159,7 @@ const genericCfdiTotalesContent = (
       },
     ],
     [
-      { text: 'Traslados', alignment: 'right' },
+      { text: 'Impuestos trasladados', alignment: 'right' },
       { text: '$', color: primaryColor, alignment: 'center', bold: true },
       { text: formatCurrency(totalImpuestosTrasladados, 'code'), alignment: 'right' },
     ],
